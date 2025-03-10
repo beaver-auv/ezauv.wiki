@@ -4,14 +4,14 @@ from ezauv.hardware import SensorInterface, DepthInterface, ImuInterface
 ```
 
 ezauv adds an interface for two types of sensors by default: IMUs and depth sensors. More can be added, but these have built-in functionality to make development easier.
-### Sensor Interface
+# Sensor Interface
 IMUs and depth sensors are accessed through the SensorInterface wrapper object. It can be initialized by passing in a depth and IMU interface object:
 ```python
 sensors = SensorInterface(imu=..., depth=...)
 ```
 They have an `overview() -> None` method, which calls the method of the same name on the held imu and depth objects, and an `initialize() -> None` method which also calls the imu and depth sensor's equivalent method. The SensorInterface holds a [logger](https://github.com/beaver-auv/ezauv/wiki/Logger).
 
-## Sensors
+# Sensors
 Both sensor objects are abstract classes which must be overridden to be used in code. They both hold loggers, and have an `initialize() -> None` method and an `overview() -> None` method which should use the logger to log any important info about the connected sensors (eg. any problems, what model, etc.).
 
 ### Depth Sensor
