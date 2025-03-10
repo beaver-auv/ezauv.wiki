@@ -1,0 +1,1 @@
+ezauv provides an AUV object, a class which provides an easy interface for most of the functionality of the library. It 
