@@ -1,6 +1,6 @@
 [Source Code](https://github.com/beaver-auv/ezauv/blob/main/ezauv/hardware/motor_controller.py)
 ```python
-from ezauv.hardware import Motor
+from ezauv.hardware import Motor, MotorController
 ```
 
 A key part of ezauv is the ability to transfer code between hardware surfaces with little to no changes to the code, and because of that it would obviously not be acceptable to have movement work by manually setting motors, as motor configurations change per-sub and would necessitate significant changes on each piece of hardware. To fix this, movement is controlled at the user-level by vectors, and based on the data passed into the motor controller ezauv turns these vectors into per-motor commands.
@@ -15,3 +15,7 @@ The thrust vector and position are both expected to be 3D arrays, and both funct
 ```python
 Motor.Range(bottom: float, top: float)
 ```
+
+# Motor Controller
+
+Once the motors are defined, the `MotorController` object 
