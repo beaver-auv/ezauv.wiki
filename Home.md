@@ -4,10 +4,12 @@ Make sure to install ezauv using ```pip install ezauv```. For example usage, che
 
 ## ezauv features
 - [Sensors](https://github.com/beaver-auv/ezauv/wiki/Sensors)
-- [Motor Controller](https://github.com/beaver-auv/ezauv/wiki/Motors)
-- Missions, Tasks, and Subtasks
+- [Motor Controller](https://github.com/beaver-auv/ezauv/wiki/Motor-Controller)
+- [Missions, Tasks, and Subtasks](https://github.com/beaver-auv/ezauv/wiki/Mission)
 - Simulation
 - [Logger](https://github.com/beaver-auv/ezauv/wiki/Logger)
 - PID Controller
 - [Inertia Builder](https://github.com/beaver-auv/ezauv/wiki/Inertia-Builder)
-- AUV
+- [AUV](https://github.com/beaver-auv/ezauv/wiki/AUV)
+
+There is also a list of [unfinished features](https://github.com/beaver-auv/ezauv/wiki/Unfinished-Features) if you're looking for work to do.
