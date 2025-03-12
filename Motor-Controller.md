@@ -9,7 +9,7 @@ A key part of ezauv is the ability to transfer code between hardware surfaces wi
 
 A motor object defines the thrust vector and position of each motor, as well as the functions to set the motor to a specific value and initialize the given motor. The motor objects also take in two more parameters: the bounds, defining the highest and lowest points the motor can go (eg. -20% to 20%), and the deadzone, defining the range at which the motors begin to not be able to fully spin due to low power (eg. -10% to 10%). The full parameter list is as follows:
 ```python
-Motor(thrust_vector: np.ndarray, position: np.ndarray, set_motor: Callable, initialize: Callable, bounds: Range, deadzone: Range
+Motor(thrust_vector: np.ndarray, position: np.ndarray, set_motor: Callable, initialize: Callable, bounds: Range, deadzone: Range)
 ```
 The thrust vector and position are both expected to be 3D arrays, and both functions are expected to not return any values. The Range objects are defined from Motor.Range, an inner class of Motor. They expect only 
 ```python
@@ -18,4 +18,12 @@ Motor.Range(bottom: float, top: float)
 
 # Motor Controller
 
-Once the motors are defined, the `MotorController` object 
+Once the motors are defined, a `MotorController` object should be instantiated. The MotorController class solves for which Motor objects to turn on and at which speeds so it can reach a certain total velocity vector. It has two parameters: a moment of inertia tensor (which can be created using the [inertia builder](https://github.com/beaver-auv/ezauv/wiki/Inertia-Builder)) and a list of Motor objects. Once created, the object has four outward-facing methods:
+
+## Solve
+
+The `solve(wanted_vector, rotation)` method is the most important method of the MotorController class. Given a wanted velocity vector (as a numpy array) and the current rotation of the sub (as a numpy-quaternion quaternion), it returns a numpy array of motor speeds representing the speed each motor should go at to travel at that velocity vector. **The velocity vector is not just [x, y, z].** It should be written as [x, y, z, Rx, Ry, Rz], where Rx represents the rotation around the x axis, Ry the rotation around the y axis, etc.
+
+If the wanted_vector is not possible given the constraints on the motor speeds (this happens more likely than you might think, as it also is required that the rotation stays at the set values), it will find the closest `wanted_vector` which is solvable and return the solution for that.
+
+##
