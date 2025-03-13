@@ -134,6 +134,8 @@ Enforces\ the\ speed\ should\ be\ in\ either\ the\ positive\ or\ negative\ side\
 Minimize\ \sum _{n=1}^{u} u_{n}^{2}
 \end{gather*}`$
 
+[Desmos version here](https://www.desmos.com/calculator/qu0hjrhjsz)
+
 In this system, u is the motor speeds, z decides the motor speeds are zero, and s decides whether the speed is in the positive or negative bound.
 
 You may notice it does not optimize to find the next best solution. To fix this, it can be turned into a two-step optimization process: first, replace the objective and Mu=0 constraint:
