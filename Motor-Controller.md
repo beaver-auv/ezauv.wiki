@@ -109,14 +109,13 @@ But, this ignores the problem that the motors have bounds and deadzones. Bounds 
 Using Gurobi, the problem is formulated as the following:
 
 
-$`
-\begin{gather*}
+$`\begin{gather*}
 Continuous\ variables\ u_{n} ,\ and\ binary\ variables\ z_{n} \ and\ s_{n}\\
 Motor\ matrix\ M\\
 upper\ bounds\ b_{nu} ,\ lower\ bounds\ b_{nl}\\
 upper\ deadzone\ d_{nu} ,\ lower\ deadzone\ d_{nl}\\
-M_{0} =bound\ with\ the\ heighest\ absolute\ value\\
-n\in number\ of\ motors\\
+M_{0} =bound\ with\ the\ heighest\ absolute\ value=max( abs( b))\\
+n=number\ of\ motors\\
 \\
 \\
 u_{n} \geqslant z_{n} \cdot b_{nl}\\
@@ -128,16 +127,14 @@ Mu=0\\
 Ensure\ the\ matrix\ multiplication\ is\ true.\\
 \\
 \\
-If\ z_{n} =1,then:\\
-u_{n} -d_{nu} \cdot s_{n} +M_{0} \cdot ( 1-s_{n}) \geqslant 0\\
-u_{n} -M_{0} \cdot s_{n} +d_{nl} \cdot ( 1-s_{n}) \leqslant 0\\
-endif\\
+u_{n} -d_{nu} \cdot s_{n} +M_{0} \cdot ( 1-s_{n}) +M_{0}( 1-z_{n}) \geqslant 0\\
+u_{n} -M_{0} \cdot s_{n} -d_{nl} \cdot ( 1-s_{n}) -M_{0}( 1-z_{n}) \leqslant 0\\
 Enforces\ the\ speed\ should\ be\ in\ either\ the\ positive\ or\ negative\ side\ of\ the\ deadzone.\\
 \\
 Minimize\ \sum _{n=1}^{u} u_{n}^{2}
 \end{gather*}`$
 
-In this system, u is the motor speeds, z decides the motor speeds are zero, and s decides whether the speed is in the positive or negative bound. You  can also see that it uses an if statement, which it obviously shouldn't, so when this gets ported to an open-source solver it will need to be changed to a big-M approach.
+In this system, u is the motor speeds, z decides the motor speeds are zero, and s decides whether the speed is in the positive or negative bound.
 
 You may notice it does not optimize to find the next best solution. To fix this, it can be turned into a two-step optimization process: first, replace the objective and Mu=0 constraint:
 $`
