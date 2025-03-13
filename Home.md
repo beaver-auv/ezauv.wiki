@@ -8,7 +8,7 @@ Make sure to install ezauv using ```pip install ezauv```. For example usage, che
 - [Missions, Tasks, and Subtasks](https://github.com/beaver-auv/ezauv/wiki/Mission)
 - [Simulation](https://github.com/beaver-auv/ezauv/wiki/Simulation)
 - [Logger](https://github.com/beaver-auv/ezauv/wiki/Logger)
-- PID Controller
+- [PID Controller](https://github.com/beaver-auv/ezauv/wiki/PID)
 - [Inertia Builder](https://github.com/beaver-auv/ezauv/wiki/Inertia-Builder)
 - [AUV](https://github.com/beaver-auv/ezauv/wiki/AUV)
 
