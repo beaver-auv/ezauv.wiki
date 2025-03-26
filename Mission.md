@@ -13,9 +13,9 @@ Each task represents a single objective for the AUV to follow. Tasks are abstrac
 
 `name() -> str`, the name of the task.
 
-`finished() -> bool`, whether the task has completed.
+`finished() -> bool`, whether the task has completed. This should be overridden and return True once this task is finished. For example, after a timer, or once it reaches its destination.
 
-`update(sensors) -> np.ndarray`, returns a wanted total acceleration vector, given the current [SensorInterface](https://github.com/beaver-auv/ezauv/wiki/Sensors) object.
+`update(sensors) -> np.ndarray`, returns a wanted total acceleration vector, given the current [SensorInterface](https://github.com/beaver-auv/ezauv/wiki/Sensors) object. It is run every timestep for the sub.
 
 ## Predefined Tasks
 
