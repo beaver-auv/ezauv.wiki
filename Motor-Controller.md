@@ -7,7 +7,7 @@ A key part of ezauv is the ability to transfer code between hardware surfaces wi
 
 # Motors
 
-A motor object defines the thrust vector and position of each motor, as well as the functions to set the motor to a specific value and initialize the given motor. The motor objects also take in two more parameters: the bounds, defining the highest and lowest points the motor can go (eg. -20% to 20%), and the deadzone, defining the range at which the motors begin to not be able to fully spin due to low power (eg. -10% to 10%). The full parameter list is as follows:
+A motor object defines the thrust vector and position of each motor, as well as the functions to set the motor to a specific value and initialize the given motor. The motor objects also take in two more parameters: the bounds, defining the highest and lowest points the motor can go (eg. -20% to 20%), and the deadzone, defining the range at which the motors begin to not be able to start spinning due to insufficient power (eg. -10% to 10%) to overcome static friction. The full parameter list is as follows:
 ```python
 Motor(thrust_vector: np.ndarray, position: np.ndarray, set_motor: Callable, initialize: Callable, bounds: Range, deadzone: Range)
 ```
@@ -24,7 +24,7 @@ Once the motors are defined, a `MotorController` object should be instantiated. 
 
 The `solve(wanted_vector, rotation)` method is the most important method of the MotorController class. Given a wanted acceleration vector (as a numpy array) and the current rotation of the sub (as a numpy-quaternion quaternion), it returns a numpy array of motor speeds representing the speed each motor should go at to travel at that acceleration vector. **The acceleration vector is not just [x, y, z].** It should be written as [x, y, z, Rx, Ry, Rz], where Rx represents the angular acceleration around the x axis, Ry the angular acceleration around the y axis, etc.
 
-If the wanted_vector is not possible given the constraints on the motor speeds (this happens more likely than you might think, as it also is required that the rotation stays at the set values), it will find the closest `wanted_vector` which is solvable and return the solution for that.
+If the wanted_vector is not possible given the constraints on the motor speeds (this happens more often than you might think, as it also is required that the rotation stays at the set values), it will find the closest `wanted_vector` which is solvable and return the solution for that.
 
 ## Set Motors
 
@@ -43,7 +43,8 @@ Each MotorController holds an optimizer object (DeadzoneOptimizer) which holds t
 **This is a part of the internal code, and isn't exposed to the user. This is more documentation for the inner parts of the library.**
 
 When trying to find the right motor speeds to reach a total acceleration vector, you can model it as the weighted sum of the thrust vectors, where the weights represent the motor speeds:
-$`\displaystyle a_{1}\begin{bmatrix}
+```math
+\displaystyle a_{1}\begin{bmatrix}
 1\\
 0\\
 0
@@ -63,7 +64,8 @@ $`\displaystyle a_{1}\begin{bmatrix}
 2\\
 0\\
 1
-\end{bmatrix}`$
+\end{bmatrix}
+```
 (this example has four motors, two facing directly horizontal and two directly vertical. The target vector is 100% upwards and 200% forward.)
 
 Similarly, to solve for the correct total angular acceleration, you can solve the per-motor angular acceleration, and then append that to the motors' vectors:
@@ -87,7 +89,7 @@ $`\displaystyle a_{1}\begin{bmatrix}
 
 (Tau is thrust, alpha is angular acceleration, a is motor speed. Keep in mind tau and alpha are both 3-long vectors.)
 
-This can obviously be composed into just a normal matrix-vector problem:
+This can be composed into just a normal matrix-vector problem:
 
 $`\displaystyle \begin{bmatrix}
 \tau _{1} & \tau _{2} & \tau _{3} & \tau _{4}\\
