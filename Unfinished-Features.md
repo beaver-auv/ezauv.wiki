@@ -10,4 +10,13 @@ Need work to do? Here are some things that need to get done but aren't yet:
 - [ ] The whole thing of classes having a log method that gets overwritten is weird, change that
 - [ ] There should be some sort of class to hold all the acceleration stuff, it's weird to just have [ax, ay, az, rx, ry, rz] with no explanation
 
+Todo for next update:
+- [ ] Integrate AccelerationState
+- [ ] Document AccelerationState
+- [ ] Review new simulation
+- [ ] Set simulation as optional dependency
+- [ ] Document simulation
+- [ ] Remake sensors, integrate them into the code
+- [ ] Document new sensor stuff
+
 Probably more stuff to be added...
