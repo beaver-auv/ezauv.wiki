@@ -1,26 +1,16 @@
-[Source Code](https://github.com/beaver-auv/robosub/blob/main/hardware/sensors.py)
+[Source Code](https://github.com/beaver-auv/ezauv/blob/main/ezauv/hardware/sensor_interface.py)
 ```python
-from ezauv.hardware import SensorInterface, DepthInterface, ImuInterface
+from ezauv.hardware import SensorInterface, Sensor
 ```
 
-ezauv adds an interface for two types of sensors by default: IMUs and depth sensors. More can be added, but these have built-in functionality to make development easier.
-# Sensor Interface
-IMUs and depth sensors are accessed through the SensorInterface wrapper object. It can be initialized by passing in a depth and IMU interface object:
-```python
-sensors = SensorInterface(imu=..., depth=...)
-```
-They have an `overview() -> None` method, which calls the method of the same name on the held imu and depth objects, and an `initialize() -> None` method which also calls the imu and depth sensor's equivalent method. The SensorInterface holds a [logger](https://github.com/beaver-auv/ezauv/wiki/Logger).
+ezauv adds a general format Sensor for sensor data collection, and a single object SensorInterface which combines data into a usable output.
 
 # Sensors
-Both sensor objects are abstract classes which must be overridden to be used in code. They both hold loggers, and have an `initialize() -> None` method and an `overview() -> None` method which should use the logger to log any important info about the connected sensors (eg. any problems, what model, etc.).
+Sensor is an abstract class which must be overridden per-sensor type. Each subclass stores a [logger](https://github.com/beaver-auv/ezauv/wiki/Logger) and must define an `initialize() -> None` method and an `overview() -> None` method which should use the logger to log any important info about the connected sensors (eg. any problems, what model, etc.). Each subclass also must define a `get_data() -> dict[str, object]` function, which returns the data of the sensor. The data should be returned as a dictionary in the format `{name: data}`, e.g. `{"depth": 15.4, "density": 0.6}`. To provide rotation data, return a SciPy Rotation object under the key "rotation". Global rotations will automatically use this value.
 
-### Depth Sensor
-The depth sensor is the simpler class, and only has one other method to be overridden: `get_depth() -> float`. It should be self explanatory, it should return the depth of the sub at the current time as read by the depth sensor.
-
-### IMU
-The IMU needs more code; it should have two methods,
+# Sensor Interface
+Sensor data is combined and accessed through the SensorInterface wrapper object. It can be initialized by passing in a list of sensors:
 ```python
-get_rotation() -> np.quaternion
-get_accelerations() -> np.ndarray
+sensors = SensorInterface(sensors: list[Sensor])
 ```
-Like the rest of the code, np.quaternion comes from the numpy-quaternion package. `get_accelerations` should return the current acceleration in a numpy array as `[accel.x, accel.y, accel.z]`.
+It has an `overview() -> None` and `initialize() -> None` which calls the equivalents on its stored sensors. It also has a function `get_data() -> dict[str, object]`, which returns the combined data of all stored sensors. If multiple sensors return data under the same key, which one is saved is arbitrary.
