@@ -18,13 +18,15 @@ Motor.Range(bottom: float, top: float)
 
 # Motor Controller
 
-Once the motors are defined, a `MotorController` object should be instantiated. The MotorController class solves for which Motor objects to turn on and at which speeds so it can reach a certain total acceleration vector. It has two parameters: a moment of inertia tensor (which can be created using the [inertia builder](https://github.com/beaver-auv/ezauv/wiki/Inertia-Builder)) and a list of Motor objects. Once created, the object has four outward-facing methods:
+Once the motors are defined, a `MotorController` object should be instantiated. The MotorController class solves for which Motor objects to turn on and at which speeds so it can reach a certain total acceleration vector. It has three parameters: a moment of inertia tensor (which can be created using the [inertia builder](https://github.com/beaver-auv/ezauv/wiki/Inertia-Builder)), a list of Motor objects, and a list of coefficients for the motors' polynomial thrust curve, in ascending order. Once created, the object has four outward-facing methods:
 
 ## Solve
 
-The `solve(wanted_vector, rotation)` method is the most important method of the MotorController class. Given a wanted acceleration vector (as a numpy array) and the current rotation of the sub (as a numpy-quaternion quaternion), it returns a numpy array of motor speeds representing the speed each motor should go at to travel at that acceleration vector. **The acceleration vector is not just [x, y, z].** It should be written as [x, y, z, Rx, Ry, Rz], where Rx represents the angular acceleration around the x axis, Ry the angular acceleration around the y axis, etc.
+The `solve(wanted_vector, rotation, lock_to_yaw=False)` method is the most important method of the MotorController class. Given a wanted acceleration vector (as a [TotalAccelerationState](https://github.com/beaver-auv/ezauv/wiki/Acceleration-State) or AccelerationState) and the current rotation of the sub (as a SciPy Rotation object), it returns a numpy array of motor speeds representing the speed each motor should go at to travel at that acceleration vector.
 
 If the wanted_vector is not possible given the constraints on the motor speeds (this happens more often than you might think, as it also is required that the rotation stays at the set values), it will find the closest `wanted_vector` which is solvable and return the solution for that.
+
+If `lock_to_yaw` is true, the optimizer will never make the sub accelerate in a way that would cause pitch or roll acceleration, no matter what. This means that you don't have to worry about losing your sub to an uncontrolled spin around the roll axis.
 
 ## Set Motors
 
