@@ -3,6 +3,7 @@ Make sure to install ezauv using ```pip install ezauv```. For example usage, che
 
 
 ## ezauv features
+- [Acceleration States](https://github.com/beaver-auv/ezauv/wiki/Acceleration-State)
 - [Sensors](https://github.com/beaver-auv/ezauv/wiki/Sensors)
 - [Motor Controller](https://github.com/beaver-auv/ezauv/wiki/Motor-Controller)
 - [Missions, Tasks, and Subtasks](https://github.com/beaver-auv/ezauv/wiki/Mission)
